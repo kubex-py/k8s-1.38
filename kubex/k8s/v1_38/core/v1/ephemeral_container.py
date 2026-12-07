@@ -37,6 +37,11 @@ class EphemeralContainer(BaseK8sModel):
         alias="envFrom",
         description="envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.",
     )
+    host_cgroup_namespace: bool | None = Field(
+        default=None,
+        alias="hostCgroupNamespace",
+        description="hostCgroupNamespace is not allowed for ephemeral containers.",
+    )
     image: str | None = Field(
         default=None,
         alias="image",

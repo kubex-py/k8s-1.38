@@ -1,6 +1,6 @@
 from pydantic import Field
 
-from kubex.k8s.v1_38.resource.v1beta2.counter import Counter
+from kubex.k8s.v1_38.resource.v1beta2.counter_requirement import CounterRequirement
 from kubex_core.models.base import BaseK8sModel
 from kubex_core.models.types import NullAsEmptyDict
 
@@ -18,7 +18,7 @@ class DeviceCounterConsumption(BaseK8sModel):
         alias="counterSet",
         description="counterSet is the name of the set from which the counters defined will be consumed.",
     )
-    counters: NullAsEmptyDict[Counter] = Field(
+    counters: NullAsEmptyDict[CounterRequirement] = Field(
         ...,
         alias="counters",
         description="counters defines the counters that will be consumed by the device. The maximum number of counters is 32.",

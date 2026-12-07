@@ -6,6 +6,11 @@ from kubex_core.models.base import BaseK8sModel
 class DeviceTaintSelector(BaseK8sModel):
     """DeviceTaintSelector defines which device(s) a DeviceTaintRule applies to. The empty selector matches all devices. Without a selector, no devices are matched."""
 
+    all: bool | None = Field(
+        default=None,
+        alias="all",
+        description="all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true. Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.",
+    )
     device: str | None = Field(
         default=None,
         alias="device",

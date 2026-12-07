@@ -10,7 +10,7 @@ from kubex_core.models.resource_config import ResourceConfig, Scope
 
 
 class Binding(NamespaceScopedEntity):
-    """Binding ties one object to another; for example, a pod is bound to a node by a scheduler."""
+    """Binding assigns a pod to a node."""
 
     __RESOURCE_CONFIG__: ClassVar[ResourceConfig["Binding"]] = ResourceConfig[
         "Binding"
@@ -34,5 +34,5 @@ class Binding(NamespaceScopedEntity):
     target: ObjectReference = Field(
         ...,
         alias="target",
-        description="target is the target object that you want to bind to the standard object.",
+        description="target is the node that you want to bind the pod to.",
     )
