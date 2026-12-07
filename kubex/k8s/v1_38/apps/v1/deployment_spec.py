@@ -1,5 +1,8 @@
 from pydantic import Field
 
+from kubex.k8s.v1_38.apps.v1.deployment_scheduling_configuration import (
+    DeploymentSchedulingConfiguration,
+)
 from kubex.k8s.v1_38.apps.v1.deployment_strategy import DeploymentStrategy
 from kubex.k8s.v1_38.core.v1.pod_template_spec import PodTemplateSpec
 from kubex.k8s.v1_38.meta.v1.label_selector import LabelSelector
@@ -33,6 +36,11 @@ class DeploymentSpec(BaseK8sModel):
         default=None,
         alias="revisionHistoryLimit",
         description="revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.",
+    )
+    scheduling: DeploymentSchedulingConfiguration | None = Field(
+        default=None,
+        alias="scheduling",
+        description="scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount. - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.",
     )
     selector: LabelSelector = Field(
         ...,

@@ -45,7 +45,7 @@ class PersistentVolumeClaimStatus(BaseK8sModel):
     health_status: VolumeHealthStatus | None = Field(
         default=None,
         alias="healthStatus",
-        description="healthStatus contains the latest controller-reported health information for the volume bound to this claim.",
+        description="healthStatus contains the latest controller-reported health information for the volume bound to this claim. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.",
     )
     modify_volume_status: ModifyVolumeStatus | None = Field(
         default=None,

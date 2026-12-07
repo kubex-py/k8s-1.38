@@ -10,5 +10,5 @@ class CSINodeStatus(BaseK8sModel):
     storage_health: list[StorageHealth] | None = Field(
         default=None,
         alias="storageHealth",
-        description="storageHealth contains backend health reports for CSI drivers registered on the node.",
+        description="storageHealth contains backend health reports for CSI drivers registered on the node. This is an alpha field and requires enabling the CSIVolumeHealth feature gate.",
     )
