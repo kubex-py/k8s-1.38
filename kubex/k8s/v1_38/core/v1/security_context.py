@@ -2,6 +2,7 @@ from pydantic import Field
 
 from kubex.k8s.v1_38.core.v1.app_armor_profile import AppArmorProfile
 from kubex.k8s.v1_38.core.v1.capabilities import Capabilities
+from kubex.k8s.v1_38.core.v1.cgroup_options import CgroupOptions
 from kubex.k8s.v1_38.core.v1.se_linux_options import SELinuxOptions
 from kubex.k8s.v1_38.core.v1.seccomp_profile import SeccompProfile
 from kubex.k8s.v1_38.core.v1.windows_security_context_options import (
@@ -27,6 +28,11 @@ class SecurityContext(BaseK8sModel):
         default=None,
         alias="capabilities",
         description="capabilities is the capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.",
+    )
+    cgroup_options: CgroupOptions | None = Field(
+        default=None,
+        alias="cgroupOptions",
+        description="cgroupOptions holds the cgroup options for this container. If mountMode is specified, the scheduler only places the pod on a node whose status.declaredFeatures includes CgroupOptions. (Alpha) This field requires the CgroupOptions feature gate to be enabled. This field cannot be set for ephemeral containers or when spec.os.name is windows.",
     )
     privileged: bool | None = Field(
         default=None,
