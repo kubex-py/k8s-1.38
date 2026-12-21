@@ -17,10 +17,10 @@ class ShareableSummaryStatus(BaseK8sModel):
     fully_available_devices: int = Field(
         ...,
         alias="fullyAvailableDevices",
-        description="fullyAvailableDevices is the number of shareable devices with no capacity consumed.",
+        description="fullyAvailableDevices is the number of shareable devices with no allocation other than for admin access.",
     )
     partially_available_devices: int = Field(
         ...,
         alias="partiallyAvailableDevices",
-        description="partiallyAvailableDevices is the number of shareable devices with some but not all capacity consumed.",
+        description="partiallyAvailableDevices is the number of shareable devices with at least one allocation other than for admin access, regardless of remaining capacity.",
     )

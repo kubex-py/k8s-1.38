@@ -1,17 +1,17 @@
 from pydantic import Field
 
 from kubex.k8s.v1_38.core.v1.container_status import ContainerStatus
-from kubex.k8s.v1_38.core.v1.host_ip import HostIP
-from kubex.k8s.v1_38.core.v1.node_allocatable_resource_claim_status import (
-    NodeAllocatableResourceClaimStatus,
+from kubex.k8s.v1_38.core.v1.extra_node_allocatable_resource import (
+    ExtraNodeAllocatableResource,
 )
+from kubex.k8s.v1_38.core.v1.host_ip import HostIP
 from kubex.k8s.v1_38.core.v1.pod_condition import PodCondition
 from kubex.k8s.v1_38.core.v1.pod_extended_resource_claim_status import (
     PodExtendedResourceClaimStatus,
 )
 from kubex.k8s.v1_38.core.v1.pod_ip import PodIP
 from kubex.k8s.v1_38.core.v1.pod_resource_claim_status import PodResourceClaimStatus
-from kubex.k8s.v1_38.core.v1.pod_volume_health import PodVolumeHealth
+from kubex.k8s.v1_38.core.v1.pod_volume_status import PodVolumeStatus
 from kubex.k8s.v1_38.core.v1.resource_requirements import ResourceRequirements
 from kubex_core.models.base import BaseK8sModel
 from kubex_core.models.types import Quantity, Time
@@ -23,7 +23,7 @@ class PodStatus(BaseK8sModel):
     allocated_resources: dict[str, Quantity] | None = Field(
         default=None,
         alias="allocatedResources",
-        description="AllocatedResources is the total requests allocated for this pod by the node. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod.",
+        description="AllocatedResources is the total requests allocated for this pod by the node, including pod.spec.overhead. If pod-level requests are not set, this will be the total requests aggregated across containers in the pod, plus pod.spec.overhead if specified.",
     )
     conditions: list[PodCondition] | None = Field(
         default=None,
@@ -45,6 +45,11 @@ class PodStatus(BaseK8sModel):
         alias="extendedResourceClaimStatus",
         description="Status of extended resource claim backed by DRA.",
     )
+    extra_node_allocatable_resources: list[ExtraNodeAllocatableResource] | None = Field(
+        default=None,
+        alias="extraNodeAllocatableResources",
+        description='extraNodeAllocatableResources lists node allocatable resources that the pod and its containers use in addition to their spec, for example for the devices allocated to the pod\'s DRA claims. The scheduler sets them before it binds the pod. Allowed are the resources that v1.Node reports in `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources), such as "cpu", "memory", "ephemeral-storage", and "hugepages-<size>". The list has one pod entry, with an empty containerName, and at most one entry for each init or regular container. The pod\'s total footprint is its spec plus the pod entry, so the pod entry must cover what the container entries add to the peak of the spec, across the init, sidecar, and regular containers. For resources that the pod level resources (`spec.resources`) set, that value is the footprint and must already include the extra resources.',
+    )
     host_ip: str | None = Field(
         default=None,
         alias="hostIP",
@@ -64,13 +69,6 @@ class PodStatus(BaseK8sModel):
         default=None,
         alias="message",
         description="A human readable message indicating details about why the pod is in this condition.",
-    )
-    node_allocatable_resource_claim_statuses: (
-        list[NodeAllocatableResourceClaimStatus] | None
-    ) = Field(
-        default=None,
-        alias="nodeAllocatableResourceClaimStatuses",
-        description='NodeAllocatableResourceClaimStatuses contains the status of node-allocatable resources that were allocated for this pod through DRA claims. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages.',
     )
     nominated_node_name: str | None = Field(
         default=None,
@@ -120,15 +118,15 @@ class PodStatus(BaseK8sModel):
     resources: ResourceRequirements | None = Field(
         default=None,
         alias="resources",
-        description="Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources",
+        description="Resources represents the compute resource requests and limits that have been applied at the pod level if pod-level requests or limits are set in PodSpec.Resources, plus pod.spec.overhead if specified (for limits, only added to non-zero limits; kubelets prior to v1.38 may omit overhead from memory and hugepages requests when set in PodSpec.Resources).",
     )
     start_time: Time | None = Field(
         default=None,
         alias="startTime",
         description="RFC 3339 date and time at which the object was acknowledged by the Kubelet. This is before the Kubelet pulled the container image(s) for the pod.",
     )
-    volume_health: list[PodVolumeHealth] | None = Field(
+    volume_statuses: list[PodVolumeStatus] | None = Field(
         default=None,
-        alias="volumeHealth",
-        description="volumeHealth contains node-reported health for each volume the pod is using. Populated by the kubelet on the pod's node.",
+        alias="volumeStatuses",
+        description="VolumeStatuses contains the status of individual volumes used by this pod. This is an alpha field and requires enabling the CSIVolumeHealth or DynamicNodeLocalEphemeralVolumes feature gate.",
     )
