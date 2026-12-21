@@ -12,13 +12,13 @@ class DeviceAttribute(BaseK8sModel):
     bools: list[bool] | None = Field(
         default=None,
         alias="bools",
-        description="bools is a non-empty list of true/false values.",
+        description="bools is a non-empty list of true/false values. This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).",
     )
     int_: int | None = Field(default=None, alias="int", description="int is a number.")
     ints: list[int] | None = Field(
         default=None,
         alias="ints",
-        description="ints is a non-empty list of numbers. This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.",
+        description="ints is a non-empty list of numbers. This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).",
     )
     string: str | None = Field(
         default=None,
@@ -28,7 +28,7 @@ class DeviceAttribute(BaseK8sModel):
     strings: list[str] | None = Field(
         default=None,
         alias="strings",
-        description="strings is a non-empty list of strings. Each string must not be longer than 64 characters. This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.",
+        description="strings is a non-empty list of strings. Each string must not be longer than 64 characters. This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).",
     )
     version: str | None = Field(
         default=None,
@@ -38,5 +38,5 @@ class DeviceAttribute(BaseK8sModel):
     versions: list[str] | None = Field(
         default=None,
         alias="versions",
-        description="versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters. This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.",
+        description="versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters. This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).",
     )
