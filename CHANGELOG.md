@@ -11,6 +11,28 @@ part of kubex's changelog.
 
 ## [Unreleased]
 
+### Added
+
+- New models from the 1.38.0 spec: `DeploymentSchedulingConfiguration` (`apps/v1`);
+  `CgroupOptions`, `ExtraNodeAllocatableResource` and `PodVolumeStatus` (`core/v1`);
+  `CounterRequirement`, `CounterSetConsumption`, `CounterValueFrom` and `ExtendedResourceRequest`
+  (`resource.k8s.io/v1` and `v1beta2`); `CSINodeDriverRegistration` (`storage.k8s.io/v1`).
+- `PodStatus.extra_node_allocatable_resources`.
+
+### Changed
+
+- Regenerated from the Kubernetes v1.38.0 spec with
+  [kubex-codegen](https://github.com/kubex-py/kubex-codegen) v0.2.0; 0.1.0-alpha.3 came from
+  v1.38.0-beta.0. 67 modules change, most in `core/v1` and `resource`.
+- `PodCertificateRequestSpec.stub_pkcs_10_request` (`certificates.k8s.io/v1beta1`) is optional.
+- **Breaking:** `PodStatus.volume_health` (`volumeHealth`) is replaced by `volume_statuses`
+  (`volumeStatuses`), typed `PodVolumeStatus`; the `PodVolumeHealth` model is removed.
+- **Breaking:** `PodStatus.node_allocatable_resource_claim_statuses` is removed, with the
+  `NodeAllocatableResourceClaimStatus`, `NodeAllocatableMappedResources` and
+  `NodeAllocatableOverheadResources` models.
+- **Breaking:** `DeviceCounterConsumption.counters` (`resource.k8s.io/v1` and `v1beta2`) maps to
+  `CounterRequirement` instead of `Counter`.
+
 ## [0.1.0-alpha.3] - 2026-11-23
 
 ### Added

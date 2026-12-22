@@ -24,11 +24,6 @@ async with await create_client() as client:
 
 Documentation: https://kubex.codemageddon.me/
 
-> [!NOTE]
-> Kubernetes 1.38 isn't released yet. These models come from a pre-release spec, so they can still
-> change; the Regenerate workflow proposes an update when a newer 1.38 pre-release or the release
-> is out.
-
 ## How the models are made
 
 Everything under `kubex/k8s/v1_38/` is generated. Don't edit it by hand: change
