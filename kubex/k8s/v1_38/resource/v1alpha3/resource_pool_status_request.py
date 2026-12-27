@@ -15,7 +15,7 @@ from kubex_core.models.resource_config import ResourceConfig, Scope
 
 
 class ResourcePoolStatusRequest(ClusterScopedEntity, HasStatusSubresource):
-    """ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information."""
+    """ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information."""
 
     __RESOURCE_CONFIG__: ClassVar[ResourceConfig["ResourcePoolStatusRequest"]] = (
         ResourceConfig["ResourcePoolStatusRequest"](
@@ -44,5 +44,5 @@ class ResourcePoolStatusRequest(ClusterScopedEntity, HasStatusSubresource):
     status: ResourcePoolStatusRequestStatus | None = Field(
         default=None,
         alias="status",
-        description="status is populated by the controller with the calculated pool status. When status is non-nil, the request is considered complete and the entire object becomes immutable.",
+        description="status is populated by the controller with the calculated pool status. While pools are still being published, the controller may first set a status with only a WaitingForPools condition. Once status has a Complete or Failed condition, the entire object becomes immutable.",
     )

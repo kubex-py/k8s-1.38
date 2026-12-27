@@ -8,7 +8,7 @@ from kubex_core.models.types import Quantity
 
 
 class CapacityRequestPolicy(BaseK8sModel):
-    """CapacityRequestPolicy defines how requests consume device capacity. Must not set more than one ValidRequestValues."""
+    """CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters. It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange. Must not set more than one ValidRequestValues."""
 
     default: Quantity | None = Field(
         default=None,

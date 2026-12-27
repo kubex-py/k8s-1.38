@@ -32,7 +32,7 @@ class NodeSpec(BaseK8sModel):
     pod_preemption_policy: NodePodPreemptionPolicy | None = Field(
         default=None,
         alias="podPreemptionPolicy",
-        description="podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.",
+        description="podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).",
     )
     provider_id: str | None = Field(
         default=None,

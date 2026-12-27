@@ -11,7 +11,7 @@ class ResourcePoolStatusRequestStatus(BaseK8sModel):
     conditions: list[Condition] | None = Field(
         default=None,
         alias="conditions",
-        description='conditions provide information about the state of the request. A condition with type=Complete or type=Failed will always be set when the status is populated. Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed',
+        description='conditions provide information about the state of the request. The final status always has a condition with type=Complete or type=Failed. Before that, a status with only WaitingForPools=True may be set; its poolCount is 0 and pools is empty. Known condition types: - "Complete": True when the request has been processed successfully - "Failed": True when the request could not be processed - "WaitingForPools": True while the controller waits for incomplete pools',
     )
     pool_count: int = Field(
         ...,
