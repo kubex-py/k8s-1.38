@@ -148,7 +148,7 @@ wheels = [
 
 [[package]]
 name = "kubex-k8s-1-38"
-version = "0.1.0a3"
+version = "0.1.0b1"
 source = { editable = "." }
 dependencies = [
     { name = "kubex-core" },
