@@ -11,6 +11,8 @@ part of kubex's changelog.
 
 ## [Unreleased]
 
+## [0.1.0-beta.1] - 2026-12-27
+
 ### Added
 
 - New models from the 1.38.0 spec: `DeploymentSchedulingConfiguration` (`apps/v1`);
@@ -84,7 +86,8 @@ part of kubex's changelog.
 First release, together with kubex 0.1.0-beta.3: preliminary models for Kubernetes 1.38,
 generated from a pre-release spec.
 
-[unreleased]: https://github.com/kubex-py/k8s-1.38/compare/v0.1.0-alpha.3...HEAD
+[unreleased]: https://github.com/kubex-py/k8s-1.38/compare/v0.1.0-beta.1...HEAD
+[0.1.0-beta.1]: https://github.com/kubex-py/k8s-1.38/compare/v0.1.0-alpha.3...v0.1.0-beta.1
 [0.1.0-alpha.3]: https://github.com/kubex-py/k8s-1.38/compare/v0.1.0-alpha.2...v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/kubex-py/k8s-1.38/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/kubex-py/k8s-1.38/releases/tag/v0.1.0-alpha.1
